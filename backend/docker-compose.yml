@@ -13,7 +13,9 @@ services:
       - "8000:8000"
     env_file: .env
     volumes:
-      - ./app:/app/app    # Hot-reload du code
+      - ./app:/app/app
+      - ./scripts:/app/scripts
+    # Hot-reload du code
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     depends_on:
       mongodb:
@@ -76,7 +78,7 @@ services:
     image: python:3.11-slim
     volumes:
       - ./scripts/log_generator.py:/app/log_generator.py
-    command: python /app/log_generator.py
+    command: sh -c "pip install requests prometheus_client && python /app/log_generator.py"
     depends_on:
       - loki
       - prometheus
@@ -98,3 +100,4 @@ volumes:
 networks:
   aiops-net:
     driver: bridge
+

@@ -17,6 +17,8 @@ _client: Optional[AsyncIOMotorClient] = None
 async def connect_db() -> None:
     """Ouvrir la connexion MongoDB au démarrage de l'application."""
     global _client
+    if _client is not None:
+        return
     _client = AsyncIOMotorClient(settings.mongodb_url)
     # Ping pour vérifier la connexion
     await _client.admin.command("ping")
@@ -125,3 +127,4 @@ async def update_incident_status(
         {"$set": update_fields},
     )
     logger.info(f"✅ Incident {incident_id} → status='{status}'")
+
